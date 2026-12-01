@@ -13,6 +13,11 @@ df = df[~too_small]
 # 4. Print how many are left
 print(f"After size filter: {len(df)}")
 
-# 5. Save the result
+# 5. Remove practices already owned by a bigger group
+owned_by_group = df["accounts_type"] == "audit-exemption-subsidiary"
+df = df[~owned_by_group]
+print(f"After subsidiary filter: {len(df)}")
+
+# 6. Save the result
 df.to_csv("vets_targets.csv", index=False)
 print("Saved to vets_targets.csv")
