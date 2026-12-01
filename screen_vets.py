@@ -27,5 +27,5 @@ df = df[~df["company_name"].str.contains(pattern, case=False)]
 print(f"After filter 3 (obvious non-vets removed): {len(df)}")
 
 #Save the screened list
-df.to_csv("vets_screend.csv", index=False)
+df.to_csv("vets_screened.csv", index=False)
 print("Saved to vets_screened.csv")

@@ -10,7 +10,7 @@ api_key = os.getenv("CH_API_KEY")
 
 # Load the screened list, and test on the first 20 only
 df = pd.read_csv("vets_screened.csv", dtype=str)
-df = df.head(20)
+# df = df.head(20)
 
 accounts_types = []   # empty list to collect the answers
 
