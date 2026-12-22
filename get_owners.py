@@ -47,10 +47,24 @@ def get_age(person):
     return age
 
 
-# ----- Go through every company -----
-results = []   # empty list to collect a row for each company
+# ----- Resume: skip companies already saved in vets_owners.csv -----
+# Each company is saved as soon as it is checked, so if the run stops
+# (laptop sleeps, Wi-Fi drops), just run it again and it carries on.
+# To start completely fresh, delete vets_owners.csv first.
+output_file = "vets_owners.csv"
 
-for number in df["company_number"]:
+if os.path.exists(output_file):
+    already_done = set(pd.read_csv(output_file, dtype=str)["company_number"])
+    print(f"Found {len(already_done)} companies already checked, carrying on from there")
+else:
+    already_done = set()
+
+
+# ----- Go through every company -----
+for _, row in df.iterrows():
+    number = row["company_number"]
+    if number in already_done:
+        continue
 
     # 1. Owners ("persons with significant control"), ignoring ones who have left
     owners = ask_companies_house(f"{base_url}/{number}/persons-with-significant-control")
@@ -77,7 +91,9 @@ for number in df["company_number"]:
         and oldest_owner_age >= retirement_age
     )
 
-    results.append({
+    # 4. Add the new columns to this company's row, and save it straight away
+    result = row.to_dict()
+    result.update({
         "num_owners": len(people),
         "owner_names": "; ".join(p.get("name", "") for p in people),
         "owned_by_company": "yes" if owned_by_company else "no",
@@ -86,18 +102,18 @@ for number in df["company_number"]:
         "oldest_director_age": oldest_director_age,
         "shortlist": "yes" if good_target else "no",
     })
-    print(number, results[-1]["owner_names"], oldest_owner_age, results[-1]["shortlist"])
+    is_new_file = not os.path.exists(output_file)
+    pd.DataFrame([result]).to_csv(output_file, mode="a", header=is_new_file, index=False)
 
-# ----- Add the new columns and save -----
-new_columns = pd.DataFrame(results)
-for column in ["oldest_owner_age", "oldest_director_age"]:
-    new_columns[column] = new_columns[column].astype("Int64")   # show 66, not 66.0
+    print(number, result["owner_names"], oldest_owner_age, result["shortlist"])
 
-df = pd.concat([df.reset_index(drop=True), new_columns], axis=1)
-df.to_csv("vets_owners.csv", index=False)
-print(f"Saved all {len(df)} companies to vets_owners.csv")
 
-shortlist = df[df["shortlist"] == "yes"]
+# ----- Build the shortlist from everything saved so far -----
+df = pd.read_csv(output_file, dtype=str)
+print(f"vets_owners.csv now has {len(df)} companies")
+
+shortlist = df[df["shortlist"] == "yes"].copy()
+shortlist["oldest_owner_age"] = shortlist["oldest_owner_age"].astype(int)
 shortlist = shortlist.sort_values("oldest_owner_age", ascending=False)
 shortlist.to_csv("vets_shortlist.csv", index=False)
 print(f"Saved {len(shortlist)} shortlisted companies to vets_shortlist.csv")
