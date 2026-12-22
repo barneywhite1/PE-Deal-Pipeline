@@ -12,7 +12,7 @@ base_url = "https://api.company-information.service.gov.uk/company"
 
 # Load the target list, and test on the first 20 only
 df = pd.read_csv("vets_targets.csv", dtype=str)
-# df = df.head(20)
+# df = df.head(20) This would be for a sample size of 20 companies, as an example run
 
 # An owner this age or older might be thinking about selling
 retirement_age = 55
