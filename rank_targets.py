@@ -1,7 +1,7 @@
 import pandas as pd
 
-# Load the shortlist made by get_owners.py
-df = pd.read_csv("vets_shortlist.csv", dtype=str)
+# Load the vet practices left after filter_vet_practices.py
+df = pd.read_csv("vets_practices.csv", dtype=str)
 print(f"Companies to rank: {len(df)}")
 
 today = pd.Timestamp.today()
