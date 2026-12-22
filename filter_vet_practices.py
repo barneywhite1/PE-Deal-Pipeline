@@ -49,14 +49,14 @@ df.loc[wrong_type, "dropped_because"] = "company type: " + df["company_type"].fi
 
 
 # ----- 3. Filter 2: names that look like suppliers, labs or consultants -----
-not_practice_words = ["PHARM", "LABORATOR", "SUPPLIES", "SUPPLY", "SYSTEMS", "CONSULT", "DIAGNOSTIC"]
+not_practice_words = ["PHARM", "LABORATOR", "SUPPLIES", "SUPPLY", "SYSTEMS", "CONSULT", "DIAGNOSTIC", "NEWCO"]
 pattern = "|".join(not_practice_words)
 wrong_name = df["company_name"].str.contains(pattern, case=False) & df["dropped_because"].isna()
 df.loc[wrong_name, "dropped_because"] = "name looks like a supplier, lab or consultant"
 
 
 # ----- 4. Filter 3: names must look like a vet practice -----
-practice_words = ["VET", "ANIMAL HOSPITAL", "ANIMAL CLINIC", "EQUINE", "CLINIC", "SURGERY", "HOSPITAL"]
+practice_words = ["VET", "ANIMAL HOSPITAL", "ANIMAL CLINIC", "EQUINE", "CLINIC", "SURGERY", "HOSPITAL", "MILFEDDYGON", "PRACTICE", "REFERRALS", "ANIMAL DOCTOR", "ALL CREATURES", "& PARTNERS", "OUT OF HOURS"]
 pattern = "|".join(practice_words)
 no_vet_word = ~df["company_name"].str.contains(pattern, case=False) & df["dropped_because"].isna()
 df.loc[no_vet_word, "dropped_because"] = "name has no vet word - check by eye"
