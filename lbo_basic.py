@@ -1,4 +1,4 @@
-# ===== LBO model: Golden Valley Veterinary Hospital (BASE case) =====
+# ===== LBO model: example target - an independent veterinary hospital (37 staff), BASE case =====
 # All money is in £m
 
 # ----- Assumptions -----
@@ -9,7 +9,7 @@ interest_rate = 0.09    # lender charges 9% a year on what is still owed
 tax_rate = 0.25         # UK corporation tax
 reinvestment = 0.15     # 15% of EBITDA spent each year on equipment and premises
 ebitda_growth = 0.05    # EBITDA grows 5% a year
-exit_multiple = 7      # sale price = 10 x EBITDA (sold as part of a bigger group)
+exit_multiple = 10      # sale price = 10 x EBITDA (sold as part of a bigger group); try 7 for a standalone sale
 years = 5               # how long the PE firm owns it
 
 # ----- Day 1: buying the company -----

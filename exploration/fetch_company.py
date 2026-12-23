@@ -6,9 +6,8 @@ from dotenv import load_dotenv
 load_dotenv()
 api_key = os.getenv("CH_API_KEY")
 
-# The company to look up (00445790 is Tesco PLC)
-company_number = "01672070" \
-""
+# The company to look up (change this to any company number)
+company_number = "00445790"   # Tesco PLC
 url = f"https://api.company-information.service.gov.uk/company/{company_number}"
 
 # Ask Companies House for the data
