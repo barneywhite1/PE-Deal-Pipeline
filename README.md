@@ -26,7 +26,7 @@ The 304 practices are then **scored out of 100** and ranked.
 
 ### Example valuation (LBO)
 
-A top-ranked target, an independent veterinary hospital with 37 staff, valued with `lbo_basic.py`:
+I chose a top-ranked target, an independent veterinary hospital with 37 staff, valued with the `lbo_basic.py` script:
 
 | | Base case |
 |---|---|
